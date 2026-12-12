@@ -2,6 +2,8 @@
 
 I'm revisiting my first-semester BCA practicals in C. Each program has a short explanation and an example you can check on your own machine.
 
+[Hello, World!](./hello_world.c) · [Calculator](./calculator.c)
+
 ## 01 · Hello, World!
 
 [View the source](./hello_world.c) · Standard output · No input required
@@ -36,6 +38,36 @@ Hello, World!
 
 Replace the greeting with `printf("Hello,\nWorld!\n");` and compile again. The comma stays on the first line, and `World!` starts on the second.
 
-## Next exercise
+## 02 · Calculator
 
-Read two integers from the keyboard and print their sum.
+[View calculator.c](./calculator.c) · Keyboard input · Arithmetic · `switch`
+
+Enter one calculation per run, such as `12 + 8`. The program reads two numbers and an operator. A `switch` selects the operation, and a check before division catches a zero divisor.
+
+**Windows (PowerShell)**
+
+```powershell
+gcc -std=c17 -Wall -Wextra calculator.c -o calculator.exe
+.\calculator.exe
+```
+
+**Linux or macOS**
+
+```sh
+gcc -std=c17 -Wall -Wextra calculator.c -o calculator
+./calculator
+```
+
+### Examples to try
+
+| Input | Expected output |
+| --- | --- |
+| `12 + 8` | `Result: 20` |
+| `9 - 13` | `Result: -4` |
+| `2.5 * 4` | `Result: 10` |
+| `7 / 2` | `Result: 3.5` |
+| `5 / 0` | `Cannot divide by zero.` |
+
+### Try a small change
+
+Use a loop to let the user enter another calculation without restarting the program.
