@@ -2,7 +2,7 @@
 
 I'm revisiting my first-semester BCA practicals in C. Each program has a short explanation and an example you can check on your own machine.
 
-[Hello, World!](./hello_world.c) · [Calculator](./calculator.c) · [Student Marksheet](./marksheet.c)
+[Hello, World!](./hello_world.c) · [Calculator](./calculator.c) · [Student Marksheet](./marksheet.c) · [Bus Ticket Reservation](./bus_reservation.c)
 
 ## 01 · Hello, World!
 
@@ -127,3 +127,52 @@ Each subject requires at least 40 marks to pass. A score below 40 in any subject
 ### Try a small change
 
 Change the last mark in the example from `86` to `39`. The percentage drops to 73.60%, and the result is FAIL. Try `40` instead to see the difference a single mark makes.
+
+## 04 · Bus Ticket Reservation
+
+[View bus_reservation.c](./bus_reservation.c) · Structures · Arrays · Strings
+
+The bus has 20 seats in five rows. Each seat stores a passenger name. An empty name means the seat is free. Seat numbers start at 1, so seat 7 corresponds to `seats[6]`. Bookings last until you exit the program.
+
+**Windows (PowerShell)**
+
+```powershell
+gcc -std=c17 -Wall -Wextra bus_reservation.c -o bus_reservation.exe
+.\bus_reservation.exe
+```
+
+**Linux or macOS**
+
+```sh
+gcc -std=c17 -Wall -Wextra bus_reservation.c -o bus_reservation
+./bus_reservation
+```
+
+### Book a seat
+
+Choose `2`, enter `7` for the seat number, then enter `Asha Verma` as the passenger name. Press Enter after each input.
+
+```text
+Booking confirmed.
+
+Bus Ticket
+Seat: 07
+Passenger: Asha Verma
+```
+
+### Check the booking
+
+Continue in the same session. Each arrow separates two inputs.
+
+| Action | Input | What to look for |
+| --- | --- | --- |
+| View seats | `1` | Seat 7 shows `[XX]` and 19 seats are free. |
+| Book seat 7 again | `2` → `7` | The program rejects the second booking. |
+| View the ticket | `3` → `7` | Asha Verma still has seat 7. |
+| Keep the booking | `4` → `7` → `n` | The ticket stays valid. |
+| Cancel the booking | `4` → `7` → `y` | Seat 7 becomes available again. |
+| Exit | `5` | The program ends. |
+
+### Try a small change
+
+Change `SEAT_COUNT` from `20` to `24` and recompile. Check that the map has six rows and that you can book seat 24.
